@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons (click)="backtoInbox()" slot="start">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-buttons>
+    <ion-title *ngIf="conversation && student">Message - {{student.collage}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="wrapper">
+
+    <br>
+    <h4 *ngIf="conversation">{{conversation.name}}</h4>
+
+    <ion-list *ngIf="conversation && conversation.messages">
+
+      <div *ngFor="let message of conversation.messages">
+        <!-- message other user -->
+
+        <ion-card style="width: 80%; background: #dfffc9;"  *ngIf="currentUser.name !== message.user">
+          <ion-card-content>
+            <p>{{message['user']}}
+              <ion-badge color="light"> {{message['date']}}</ion-badge>
+            </p>
+            {{message['content']}}
+          </ion-card-content>
+        </ion-card>
+
+        <!-- message current user -->
+        <ion-card style="width: 80%; left: 15%;" *ngIf="currentUser.name === message.user">
+          <ion-card-content>
+            <p>{{message['user']}}
+              <ion-badge color="light"> {{message['date']}}</ion-badge>
+            </p>
+            {{message['content']}}
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-list>
+
+
+
+    <!-- <ion-card>
+      <ion-card-content>
+        <p>Date</p>
+        Replay Replay Replay Replay Replay Replay Replay Replay
+      </ion-card-content>
+    </ion-card>
+
+    <br> -->
+
+    <!-- Textarea with custom number of rows and cols -->
+
+    <!-- <h4>Comment</h4>
+    <ion-card>
+      <ion-item>
+        <ion-textarea rows="7" cols="20" placeholder="Enter reply here..."></ion-textarea>
+      </ion-item>
+    </ion-card>
+
+    <ion-button color="secondary" expand="block">Send</ion-button> -->
+
+
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <!-- <h4>Comment</h4> -->
+    <ion-card>
+      <ion-item>
+        <ion-textarea rows="2" cols="20" placeholder="Enter reply here..." [(ngModel)]="newMessage"></ion-textarea>
+      </ion-item>
+    </ion-card>
+
+    <ion-button (click)="sendMessage()" color="secondary" expand="block">Send</ion-button>
+  </ion-toolbar>
+</ion-footer>

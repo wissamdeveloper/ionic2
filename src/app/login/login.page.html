@@ -1,0 +1,26 @@
+
+
+<ion-content>
+
+  <div class="wrapper">
+
+    <img class="logo" src='../assets/bn.png'>
+
+    <ion-item>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input fill="solid" type="text" placeholder="Email" [(ngModel)]="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Password</ion-label>
+      <ion-input type="password" placeholder="Password" [(ngModel)]="password"></ion-input>
+    </ion-item>
+
+    <ion-button  color="secondary" shape="round"  (click)="signIn()">Sign In</ion-button>
+    <br>
+    <ion-button  color="light" shape="round"  (click)="gotosignup()">Register</ion-button>
+  </div>
+
+</ion-content>
+
+

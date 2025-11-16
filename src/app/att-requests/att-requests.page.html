@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Employee Attendance Requests
+    </ion-title>
+    <ion-buttons (click)="logout()" slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="log-out"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-item *ngFor="let attendance of attendances">
+    <ion-label>
+      <h3>Employee Name: {{ attendance.employeeName }}</h3>
+      <p>Atendance Date: {{ attendance.date }}</p>
+      <p>Attendance Time: {{ attendance.time }}</p>
+      <p>Attendance Type: {{ attendance.type }}</p>
+      <ion-button class="att-size" (click)="approveAttendance(attendance)" color="success">Approve</ion-button>
+
+      <ion-button class="att-size" (click)="declineAttendance(attendance)" color="warning">Decline</ion-button>
+    </ion-label>
+  </ion-item>
+
+
+
+</ion-content>

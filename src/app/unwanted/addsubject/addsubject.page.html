@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="!course" >Add Subjects</ion-title>
+    <ion-title *ngIf="course">Update Subjects - {{name}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <form [formGroup]="addForm">
+
+    <div class="wrapper">
+      <ion-item>
+        <ion-label position="stacked">Subject Name</ion-label>
+        <ion-input required type="text" placeholder="Subject Name" [(ngModel)]="name" formControlName="name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Subject ID</ion-label>
+        <ion-input required type="text" placeholder="Subject ID" [(ngModel)]="code" formControlName="code"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Semester </ion-label>
+        <ion-select required placeholder="Select One" [(ngModel)]="semester" formControlName="semester">
+          <ion-select-option value="1">Semester One</ion-select-option>
+          <ion-select-option value="2">Semester Two</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <br>
+      <ion-button *ngIf="!course"  color="secondary"  (click)="addSubject()" expand="full">Add Subject</ion-button>
+      <ion-button *ngIf="course"  color="secondary"  (click)="updateCourse()" expand="full">Update Subject</ion-button>
+    </div>
+
+  </form>
+
+
+</ion-content>

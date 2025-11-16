@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Modify Requets</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="wrapper">
+    <ion-list>
+
+      <ion-item *ngFor="let request of requests">
+        <ion-label>
+          <h2>{{request.name}} </h2>
+          <ion-badge color="primary">{{subtitle[request.status]}}</ion-badge>
+          <div><span>Student: <b>{{request.student}}</b></span></div>
+          <div><span><b>{{request.collage}}</b> - <b>{{request.department}}</b></span></div>
+        </ion-label>
+        <ion-button (click)="updateRequest(request, true)" size="small" color="success">Approve</ion-button>
+        <ion-button (click)="updateRequest(request, false)" size="small" color="warning">Decline</ion-button>
+      </ion-item>
+
+    </ion-list>
+
+
+  </div>
+</ion-content>

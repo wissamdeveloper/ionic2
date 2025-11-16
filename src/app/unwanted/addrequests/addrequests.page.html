@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Subject Requets</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="wrapper">
+
+
+    <ion-list>
+
+      <ion-item *ngFor="let request of requests">
+        <ion-label>
+          <h2>{{request.name}} | <b>{{request.collage}}</b> - <b>{{request.department}}</b> </h2>
+          <ion-badge color="primary">{{subtitle[request.status]}}</ion-badge>
+          <div><span><b>{{request.student}}</b></span> - <span>Semester: {{request.semester}}</span></div>
+          <div><span><b>{{request.name}}</b></span> - <span>Subject Id: {{request.code}}</span></div>
+        </ion-label>
+        <ion-button (click)="updateCourse(request, true)"  size="small" color="success">Approve</ion-button>
+        <ion-button (click)="updateCourse(request, false)"  size="small" color="warning">Decline</ion-button>
+      </ion-item>
+
+    </ion-list>
+
+
+    <!-- <ion-item>
+      <ion-label>
+        <h3>Request Title</h3>
+        <p>Date</p>
+       <div><span>student name</span> - <span>Semester</span></div>
+       <div><span>Subject name</span> - <span>Subject Id</span></div>
+      </ion-label>
+      <ion-button size="small" color="success">Approve</ion-button>
+      <ion-button size="small" color="warning">Decline</ion-button>
+    </ion-item>
+
+    <br>
+
+    <ion-item>
+      <ion-label>
+        <h3>Request Title</h3>
+        <p>Date</p>
+       <div><span>student name</span> - <span>Semester</span></div>
+       <div><span>Subject name</span> - <span>Subject Id</span></div>
+      </ion-label>
+      <ion-button size="small" color="success">Approve</ion-button>
+      <ion-button size="small" color="warning">Decline</ion-button>
+    </ion-item>
+
+    <br>
+
+    <ion-item>
+      <ion-label>
+        <h3>Request Title</h3>
+        <p>Date</p>
+       <div><span>student name</span> - <span>Semester</span></div>
+       <div><span>Subject name</span> - <span>Subject Id</span></div>
+      </ion-label>
+      <ion-button size="small" color="success">Approve</ion-button>
+      <ion-button size="small" color="warning">Decline</ion-button>
+    </ion-item>
+
+    <br> -->
+
+
+  </div>
+</ion-content>

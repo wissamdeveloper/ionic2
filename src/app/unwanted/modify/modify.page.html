@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Modify Departments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="updateForm">
+
+    <div class="wrapper">
+
+      <ion-item>
+        <ion-label position="stacked">Current Department </ion-label>
+        <ion-select disabled placeholder="Select One" value="1" >
+            <ion-select-option value="1">{{currentUser.department}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">New Department </ion-label>
+        <ion-select placeholder="Select One" formControlName="new">
+            <ion-select-option value="Engineering">Engineering</ion-select-option>
+          <ion-select-option value="Computer Science">Computer Science</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <br>
+      <ion-button (click)="updateDepartament()"  color="secondary" expand="full" >Modify Department</ion-button>
+    </div>
+
+  </form>
+
+  <div class="wrapper">
+
+
+
+  </div>
+
+</ion-content>

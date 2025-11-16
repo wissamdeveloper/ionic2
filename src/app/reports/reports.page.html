@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-icon slot="icon-only" name="person-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      Reports
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon  slot="icon-only" name="log-out"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+
+
+
+<ion-content [fullscreen]="true">
+  <ion-item>
+    <ion-label position="stacked">Select Services</ion-label>
+    <ion-select placeholder="Select One">
+      <ion-select-option value="Employee">Tasks</ion-select-option>
+      <ion-select-option value="Employer">Attendance</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Select An Employee</ion-label>
+    <ion-select placeholder="Select One">
+      <ion-select-option value="Employee">Employee</ion-select-option>
+      <ion-select-option value="Employer">Employer</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+
+
+  <ion-item>
+    <ion-label position="stacked">Select From Date</ion-label>
+    <ion-button fill="clear">
+      <ion-icon slot="icon-only" name="calendar-outline" color="primary" size="small"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+
+  <ion-item>
+    <ion-label position="stacked">Select to Date</ion-label>
+    <ion-button fill="clear">
+      <ion-icon slot="icon-only" name="calendar-outline" color="primary" size="small"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  <ion-button  color="secondary" shape="round" >Generate Now</ion-button>
+
+
+
+  </ion-content>
+

@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Make Attendance</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+
+  <div class="wrapper">
+
+
+    <ion-item>
+      <ion-label position="stacked">Attendance Type</ion-label>
+      <ion-select [(ngModel)]="attendanceType" placeholder="Select Type" label="Stacked label"
+        label-placement="stacked">
+        <ion-select-option value="enter">Enter</ion-select-option>
+        <ion-select-option value="exit">Exit</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Attendance Date</ion-label>
+      <ion-input [(ngModel)]="attendanceDate" placeholder="Attendance Date" type="date"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Attendance Time</ion-label>
+      <ion-input required type="text" [(ngModel)]="attendanceTime" placeholder="Enter Task Time"></ion-input>
+    </ion-item>
+
+
+    <ion-button (click)="makeAttendance()" color="secondary" shape="round">Make Attendance Now</ion-button>
+
+
+  </div>
+
+
+</ion-content>

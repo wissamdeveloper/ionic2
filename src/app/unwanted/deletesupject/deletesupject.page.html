@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Delete Subjects</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <form [formGroup]="deleteForm">
+
+    <div class="wrapper">
+
+      <ion-item>
+        <ion-label position="stacked">Subject Name </ion-label>
+        <!-- <ion-select class="custom-options" interface="popover" [(ngModel)]="selected_project._id"
+          (ionChange)="projectOpt()">
+          <ion-select-option *ngFor="let p of projects" [value]="p._id">{{p.nameProject}} ({{p.codeProject}})
+          </ion-select-option>
+        </ion-select> -->
+        <ion-select  required placeholder="Select One" formControlName="name">
+          <ion-select-option *ngFor="let course of courses" [value]="course">{{course.name}} ({{course.code}})</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <br>
+      <ion-button color="secondary" (click)="deleteSubject()" expand="full">Delete Subject</ion-button>
+    </div>
+
+  </form>
+</ion-content>

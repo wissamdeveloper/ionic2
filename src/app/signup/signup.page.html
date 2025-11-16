@@ -1,0 +1,50 @@
+
+
+
+<ion-content>
+
+  <form [formGroup]="signupForm">
+    <div class="wrapper">
+
+      <img class="logo" src='../assets/bn1.png'>
+
+      <ion-item>
+        <ion-label position="stacked">Name</ion-label>
+        <ion-input type="text" placeholder="Enter Your Name" formControlName="name"></ion-input>
+      </ion-item>
+
+      
+      <ion-item>
+        <ion-label position="stacked">Username</ion-label>
+        <ion-input type="text" placeholder="Enter Your Username" formControlName="username"></ion-input>
+      </ion-item>
+
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input type="text" placeholder="Enter Your Email" formControlName="email" ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input type="text" placeholder="Enter Your Password" formControlName="password"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Member Type</ion-label>
+        <ion-select placeholder="Select One"  formControlName="membertype">
+          <ion-select-option value="Employee">Employee</ion-select-option>
+          <ion-select-option value="Employer">Employer</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+
+      <ion-button color="secondary" shape="round" (click)="signUp()">Registration</ion-button>
+    </div>
+  </form>
+
+  <ion-button shape="round" color="light" (click)="gotosignin()">Login</ion-button>
+
+
+
+</ion-content>

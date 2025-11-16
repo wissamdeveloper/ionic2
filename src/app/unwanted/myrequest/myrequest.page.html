@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>My Request</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="wrapper">
+
+    <!-- <ion-item detail>
+      <ion-label>
+       Pending Requests
+      </ion-label>
+    </ion-item> -->
+    <ion-list>
+
+      <ion-item *ngFor="let request of requests">
+        <ion-thumbnail slot="start"><img src="assets/note.png"></ion-thumbnail>
+
+        <ion-label *ngIf="request.semester" >
+          <h3>{{request.name}} (<b>Semester:</b> {{request.semester}}) &nbsp; <ion-badge color="primary">{{request.status}}</ion-badge> </h3>
+          <p>{{subtitle[request.status]}} </p>
+          <p><b>Subject ID:</b> {{request.code}}</p>
+        </ion-label>
+
+        <ion-label *ngIf="!request.semester" >
+          <h3>{{request.name}} &nbsp; <ion-badge color="primary">{{request.status}}</ion-badge> </h3>
+          <p>{{subtitle[request.status]}} </p>
+        </ion-label>
+
+
+        <ion-icon (click)="openChat(request.conversationId)"  slot="end" color="medium" name="chatbox"></ion-icon>
+
+        <ion-icon *ngIf="request.status === 'pending' || request.status === 'to remove' || request.status === 'to change'"  slot="end" color="warning" name="hourglass-outline"></ion-icon>
+        <ion-icon *ngIf="request.status === 'approve' || request.status === 'remove' || request.status === 'changed'" slot="end" color="success" name="checkmark-circle"></ion-icon>
+        <ion-icon *ngIf="request.status === 'reject' || request.status === 'not remove' || request.status === 'not change'" slot="end" color="danger" name="close-circle"></ion-icon>
+      </ion-item>
+
+    </ion-list>
+    <!-- <ion-item>
+      <ion-thumbnail slot="start">
+        <img src="assets/note.png">
+      </ion-thumbnail>
+      <ion-label>
+        <h3>Request title</h3>
+        <p>Pending</p>
+        <p>Date</p>
+      </ion-label>
+    </ion-item> -->
+
+    <!-- <br>
+    <ion-item detail>
+      <ion-label>
+       Approved Requests
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <img src="assets/note.png">
+      </ion-thumbnail>
+      <ion-label>
+        <h3>Request title</h3>
+        <p>Approved</p>
+        <p>Date</p>
+      </ion-label>
+      <ion-icon name="checkmark-outline" slot="end"></ion-icon>
+    </ion-item>
+    <br>
+    <ion-item detail>
+      <ion-label>
+      Declined Requests
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <img src="assets/note.png">
+      </ion-thumbnail>
+      <ion-label>
+        <h3>Request title</h3>
+        <p>Declined</p>
+        <p>Date</p>
+      </ion-label>
+      <ion-icon name="close-outline" slot="end"></ion-icon>
+    </ion-item> -->
+
+
+  </div>
+</ion-content>

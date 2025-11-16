@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>Faculty Inbox</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="wrapper">
+
+    <ion-list>
+
+      <ion-item *ngFor="let conversation of conversations">
+        <ion-label>
+          <h2><b>{{conversation.name}}</b></h2>
+
+          <p *ngIf="currentUser.engineering === 'Faculty'" >Student: <b>{{conversation.user1}}</b></p>
+        </ion-label>
+        <ion-icon (click)="openChat(conversation.id)"  slot="end" color="medium" name="send"></ion-icon>
+      </ion-item>
+
+    </ion-list>
+
+    <!-- <ion-item [routerLink]="['/message']">
+      <ion-label>
+        <h3>Messages title</h3>
+        <p>Date</p>
+      </ion-label>
+    </ion-item>
+
+    <br>
+
+    <ion-item [routerLink]="['/message']">
+      <ion-label>
+        <h3>Messages title</h3>
+        <p>Date</p>
+      </ion-label>
+    </ion-item>
+
+    <br>
+
+    <ion-item [routerLink]="['/message']">
+      <ion-label>
+        <h3>Messages title</h3>
+        <p>Date</p>
+      </ion-label>
+    </ion-item>
+
+    <br> -->
+
+
+  </div>
+</ion-content>

@@ -1,0 +1,26 @@
+ion-content {
+    text-align: center;
+    align-items: center;
+    --background: rgb(219, 210, 244);
+    --background: linear-gradient(180deg, rgba(219, 210, 244, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+input[type="time"] {
+    background-color: #ffffff;
+}
+
+input[type="time"]::placeholder {
+    color: #999999;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.time-input {
+    margin-top: 30px;
+}
+
+.att-size {
+    width: 49%;
+}

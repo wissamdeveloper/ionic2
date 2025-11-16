@@ -1,0 +1,27 @@
+
+ion-title{
+  text-align: center;
+}
+
+h1{
+  color:#D1DB2C;
+  margin:20% 0;
+  text-align: center;
+}
+
+ion-button{
+  margin: 5% 0;
+}
+
+ion-content{
+  text-align: center;
+  align-items: center;
+ --background: rgb(219,210,244);
+--background: linear-gradient(180deg, rgba(219,210,244,1) 0%, rgba(255,255,255,1) 100%);
+}
+
+.progress .item-content{
+  --ion-item-background:#7530bb !important;
+  background: #7530bb !important;
+  color: white;
+}
